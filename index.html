@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Dify Agent Web Client</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <section class="panel control-panel">
+        <header>
+          <p>Dify Agent</p>
+          <h1>本地 Agent 客户端</h1>
+        </header>
+
+        <div class="quick-actions" aria-label="快捷问题">
+          <button type="button" data-prompt="我的目标分为哪三个阶段？">知识库问答</button>
+          <button type="button" data-prompt="我想学习 Python，每天 30 分钟，应该怎么开始？">生成学习计划</button>
+          <button type="button" data-prompt="请帮我总结这段文字：今天我们完成了 Dify Chatflow 的四个能力：知识库问答、学习计划生成、文本总结和 Markdown 笔记生成。">总结文本</button>
+          <button type="button" data-prompt="请帮我生成一份 Python 入门 Markdown 学习笔记，并保存">生成 Markdown 笔记</button>
+        </div>
+
+        <form id="chat-form">
+          <label for="query">输入问题</label>
+          <textarea
+            id="query"
+            rows="6"
+            placeholder="例如：请帮我生成一份 Python 入门 Markdown 学习笔记"
+          ></textarea>
+          <button id="send-button" type="submit">发送</button>
+        </form>
+
+        <div class="meta">
+          <span id="status">就绪</span>
+          <button id="reset-button" type="button">新会话</button>
+        </div>
+      </section>
+
+      <section class="panel output">
+        <div class="output-header">
+          <h2>对话</h2>
+          <div class="answer-actions">
+            <button id="copy-button" type="button" disabled>复制回答</button>
+            <button id="save-button" type="button" disabled>保存为笔记</button>
+          </div>
+        </div>
+        <div id="history" class="history">
+          <p class="empty">等待输入...</p>
+        </div>
+        <pre id="error" class="error" hidden></pre>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
